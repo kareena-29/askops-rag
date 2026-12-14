@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AskOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ask<span>Ops</span></div>
+    <nav class="tabs" aria-label="Main">
+      <button type="button" class="tab active" id="chatTab">Ask</button>
+      <button type="button" class="tab" id="docsTab">Documents</button>
+      <button type="button" class="tab" id="approvalTab">Approvals</button>
+      <button type="button" class="tab" id="adminTab">Activity</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="chatView" class="chat-layout">
+      <aside class="chat-side">
+        <h1>Ask your documents</h1>
+        <p>Answers come from the files you upload, with the page they were found on.</p>
+        <h2 class="side-heading">Try asking</h2>
+        <div class="suggestions">
+          <button type="button" data-q="How many days of leave do employees get?">How many days of leave do employees get?</button>
+          <button type="button" data-q="What happens in the first week of onboarding?">What happens in the first week of onboarding?</button>
+          <button type="button" data-q="What are the rules for company laptops?">What are the rules for company laptops?</button>
+        </div>
+        <button type="button" id="newChat" class="secondary">New conversation</button>
+      </aside>
+
+      <div class="chat-main">
+        <div id="messages" aria-live="polite"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="question" rows="2" minlength="3" maxlength="2000" aria-label="Your question" placeholder="Type your question" required></textarea>
+          <button type="submit" class="primary">Ask</button>
+        </form>
+        <p class="hint">Check the source passages before acting on an answer.</p>
+      </div>
+    </section>
+
+    <section id="docsView" class="page hidden">
+      <h1>Documents</h1>
+      <p>Upload a PDF, DOCX, TXT or Markdown file, up to 10 MB. Only use files that are safe to share.</p>
+      <form id="uploadForm" class="upload">
+        <input id="file" type="file" aria-label="Choose a file" accept=".pdf,.docx,.txt,.md" required>
+        <button type="submit" class="primary">Upload document</button>
+      </form>
+      <div id="docs" class="rows"></div>
+    </section>
+
+    <section id="approvalView" class="page hidden">
+      <div class="page-head">
+        <h1>Approvals</h1>
+        <button type="button" id="refreshApprovals" class="secondary">Refresh</button>
+      </div>
+      <p>Requests to delete, export or send something wait here. Your decision is recorded, but no action is carried out.</p>
+      <p id="approvalSummary" class="summary" role="status"></p>
+      <div id="approvalList" aria-live="polite"></div>
+    </section>
+
+    <section id="adminView" class="page hidden">
+      <h1>Activity</h1>
+      <div class="stats">
+        <div>
+          <h2>Documents</h2>
+          <div id="documentStats" class="rows"></div>
+        </div>
+        <div>
+          <h2>Feedback</h2>
+          <div id="feedbackStats" class="rows"></div>
+        </div>
+        <div>
+          <h2>Blocked by guardrails</h2>
+          <div id="guardrailStats" class="rows"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden" role="status"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

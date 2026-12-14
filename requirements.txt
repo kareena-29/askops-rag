@@ -1,0 +1,15 @@
+fastapi==0.115.12 #For UI
+uvicorn[standard]==0.34.2 #To launch the FastAPI server
+jinja2==3.1.6 #For templating the UI, dependency of FastAPI
+pydantic-settings==2.8.1 #For configuration management
+boto3==1.37.38 #For AWS S3 integration
+psycopg[binary,pool]==3.2.6 #For PostgreSQL database integration
+pypdf==5.4.0 #For PDF processing
+python-docx==1.1.2 #For Word document processing
+httpx==0.28.1 #For making HTTP requests, dependency of FastAPI
+langgraph>=0.2,<2 #Entire RAG Orchestration framework, including LLMs, vector stores, and more
+pinecone>=5,<9 #For vector database integration
+
+python-dotenv==1.0.1 #For managing environment variables from a .env file
+
+glassflow-rius>=1.0,<2.0 #For observability and monitoring of the application
